@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏫 Agenda Escolar Digital — Mural, Provas, Eventos & Financeiro</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --purple: #7c3aed;
+      --purple-soft: #f3e8ff;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      padding-bottom: 90px;
+    }
+
+    /* Cabeçalho */
+    .topbar {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0ea5e9 100%);
+      color: #fff;
+      padding: 18px 16px 22px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      backdrop-filter: blur(6px);
+    }
+
+    .brand h1 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .turma-select {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .turma-select option {
+      color: var(--text);
+      background: #fff;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Container Principal */
+    .container {
+      max-width: 980px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+    }
+
+    /* Banner de Notificação / Resumo Rápido */
+    .alert-banner {
+      background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-left: 5px solid var(--warning);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .alert-banner-text strong {
+      display: block;
+      font-size: 0.94rem;
+      color: #92400e;
+    }
+
+    .alert-banner-text span {
+      font-size: 0.84rem;
+      color: #78350f;
+    }
+
+    /* Navegação por Abas (Desktop + Mobile) */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn .emoji {
+      font-size: 1.25rem;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      box-shadow: inset 0 0 0 1px #bfdbfe;
+    }
+
+    /* Cards & Grids */
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: #334155;
+      white-space: pre-line;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Badges / Etiquetas */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .badge-prova { background: var(--danger-soft); color: var(--danger); }
+    .badge-tarefa { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge-trabalho { background: var(--purple-soft); color: var(--purple); }
+    .badge-evento { background: var(--warning-soft); color: #92400e; }
+    .badge-excursao { background: var(--success-soft); color: #166534; }
+    .badge-turma { background: #e2e8f0; color: #1e293b; }
+
+    .urg-hoje { background: var(--danger); color: #fff; }
+    .urg-amanha { background: var(--warning); color: #fff; }
+    .urg-breve { background: var(--primary); color: #fff; }
+    .urg-ok { background: #e2e8f0; color: #475569; }
+
+    /* Filtros de Categoria */
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Calendário Mensal */
+    .calendar-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-top: 18px;
+    }
+
+    .cal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-top h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: capitalize;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-dow {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+
+    .cal-day {
+      min-height: 50px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-day.today {
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .cal-day.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .cal-dots {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--danger);
+    }
+
+    .dot.evento { background: var(--warning); }
+    .dot.tarefa { background: var(--primary); }
+    .dot.trabalho { background: var(--purple); }
+    .dot.excursao { background: var(--success); }
+
+    /* Bloco Financeiro / PIX */
+    .pix-box {
+      background: var(--surface-alt);
+      border: 1px dashed #94a3b8;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+
+    .pix-code {
+      font-family: monospace;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    /* Confirmação Ciente */
+    .ciente-box {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ciente-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    /* Modal Admin */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 80;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .admin-list-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface-alt);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      z-index: 120;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 640px) {
+      .tabs-bar {
+        gap: 4px;
+        padding: 6px;
+      }
+      .tab-btn {
+        font-size: 0.72rem;
+        padding: 8px 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🎒</div>
+        <div>
+          <h1 id="schoolTitle">Agenda Escolar Digital</h1>
+          <p id="syncStatus">✨ Mural organizado • Provas, tarefas, eventos, rotina e financeiro</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <select id="turmaFilter" class="turma-select" title="Filtrar por turma">
+          <option value="Todas">🏫 Todas as Turmas</option>
+          <option value="Berçario 1">👶 Berçario 1</option>
+          <option value="Berçario 2">🍼 Berçario 2</option>
+          <option value="Maternal 2">🧸 Maternal 2</option>
+          <option value="Pré 1">🎨 Pré 1</option>
+          <option value="Pré 2">✏️ Pré 2</option>
+          <option value="1º Série">1️⃣ 1º Série</option>
+          <option value="2º Série">2️⃣ 2º Série</option>
+          <option value="3º Série">3️⃣ 3º Série</option>
+          <option value="4º Série">4️⃣ 4º Série</option>
+          <option value="5º Série">5️⃣ 5º Série</option>
+          <option value="6º Série">6️⃣ 6º Série</option>
+          <option value="7º Série">7️⃣ 7º Série</option>
+          <option value="8º Série">8️⃣ 8º Série</option>
+          <option value="9º Série">9️⃣ 9º Série</option>
+          <option value="1º Ano E. Médio">📘 1º Ano E. Médio</option>
+          <option value="2º Ano E. Médio">📗 2º Ano E. Médio</option>
+          <option value="3º Ano E. Médio">🎓 3º Ano E. Médio</option>
+        </select>
+        <button id="restoreHiddenBtn" class="btn btn-ghost-light btn-sm" style="display:none;" onclick="restoreHiddenCards()">👁️ Mostrar Ocultos</button>
+        <button class="btn btn-ghost-light btn-sm" onclick="syncFromSheet(true)">🔄 Atualizar</button>
+        <button class="btn btn-light btn-sm" onclick="openAdminModal()">🔐 Área da Escola</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- BANNER DE AVISO / PRÓXIMA PROVA OU ENTREGA -->
+    <div id="urgentBanner" class="alert-banner" style="display:none;">
+      <div class="alert-banner-text">
+        <strong id="urgentBannerTitle">🔔 Atenção aos próximos compromissos</strong>
+        <span id="urgentBannerDesc"></span>
+      </div>
+      <button class="btn btn-warning btn-sm" onclick="switchTab('agenda')">Ver tudo</button>
+    </div>
+
+    <!-- BARRA DE 5 ABAS PRINCIPAIS -->
+    <nav class="tabs-bar" aria-label="Navegação principal">
+      <button class="tab-btn active" data-tab="inicio" onclick="switchTab('inicio')">
+        <span class="emoji">🏠</span>
+        <span>Início</span>
+      </button>
+      <button class="tab-btn" data-tab="agenda" onclick="switchTab('agenda')">
+        <span class="emoji">📝</span>
+        <span>Provas & Tarefas</span>
+      </button>
+      <button class="tab-btn" data-tab="eventos" onclick="switchTab('eventos')">
+        <span class="emoji">🚌</span>
+        <span>Eventos & PIX</span>
+      </button>
+      <button class="tab-btn" data-tab="rotina" onclick="switchTab('rotina')">
+        <span class="emoji">🗓️</span>
+        <span>Rotina</span>
+      </button>
+      <button class="tab-btn" data-tab="financeiro" onclick="switchTab('financeiro')">
+        <span class="emoji">💳</span>
+        <span>Financeiro</span>
+      </button>
+    </nav>
+
+    <!-- ABA 1: INÍCIO -->
+    <section id="tab-inicio" class="tab-panel">
+      <div class="section-title">
+        <h2>🚨 Urgentes & Próximos 7 Dias</h2>
+      </div>
+      <div id="inicioCards" class="grid-2"></div>
+
+      <!-- CALENDÁRIO MENSAL INTERATIVO -->
+      <div class="calendar-box">
+        <div class="cal-top">
+          <button class="btn btn-outline btn-sm" onclick="changeMonth(-1)">◀ Anterior</button>
+          <h3 id="calMonthLabel">Mês / Ano</h3>
+          <button class="btn btn-outline btn-sm" onclick="changeMonth(1)">Próximo ▶</button>
+        </div>
+        <div class="cal-grid" id="calendarGrid"></div>
+        <div id="selectedDayDetails" style="margin-top: 14px;"></div>
+      </div>
+    </section>
+
+    <!-- ABA 2: PROVAS, TAREFAS E TRABALHOS -->
+    <section id="tab-agenda" class="tab-panel" style="display:none;">
+      <div class="section-title">
+        <h2>📝 Provas, Tarefas e Trabalhos</h2>
+      </div>
+      <div class="filter-pills" id="agendaCategoryPills">
+        <button class="pill active" data-cat="Todos" onclick="setAgendaCategory('Todos')">📌 Todos</button>
+        <button class="pill" data-cat="Prova" onclick="setAgendaCategory('Prova')">💯 Provas</button>
+        <button class="pill" data-cat="Tarefa" onclick="setAgendaCategory('Tarefa')">✏️ Tarefas</button>
+        <button class="pill" data-cat="Trabalho" onclick="setAgendaCategory('Trabalho')">🎨 Trabalhos</button>
+      </div>
+      <div id="agendaCards" class="grid-2"></div>
+    </section>
+
+    <!-- ABA 3: EVENTOS, EXCURSÕES E TAXAS PAGAS -->
+    <section id="tab-eventos" class="tab-panel" style="display:none;">
+      <div class="section-title">
+        <h2>🚌 Eventos, Excursões & Pagamentos</h2>
+      </div>
+      <div id="eventosCards" class="grid-2"></div>
+    </section>
+
+    <!-- ABA 4: ROTINA (GRADE HORÁRIA, CARDÁPIO, AVISOS FIXOS) -->
+    <section id="tab-rotina" class="tab-panel" style="display:none;">
+      <div class="section-title">
+        <h2>🗓️ Grade Horária da Semana</h2>
+      </div>
+      <div id="rotinaHorarios" class="grid-2"></div>
+
+      <div class="section-title" style="margin-top: 20px;">
+        <h2>🍎 Cardápio / Lanche</h2>
+      </div>
+      <div id="rotinaCardapio" class="grid-2"></div>
+
+      <div class="section-title" style="margin-top: 20px;">
+        <h2>📌 Avisos Fixos & Materiais</h2>
+      </div>
+      <div id="rotinaAvisos" class="grid-2"></div>
+    </section>
+
+    <!-- ABA 5: FINANCEIRO & MENSALIDADES -->
+    <section id="tab-financeiro" class="tab-panel" style="display:none;">
+      <div class="section-title">
+        <h2>💳 Mensalidades & Canal Financeiro</h2>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🏦 Informações Gerais de Pagamento</div>
+            <div class="card-desc" id="finGeralInfo">Vencimento padrão todo dia 10. Para 2ª via de boleto ou envio de comprovante, fale direto com a secretaria financeira.</div>
+          </div>
+          <span class="badge badge-excursao">✅ Canal Direto</span>
+        </div>
+        <div class="pix-box">
+          <div>
+            <div style="font-size:0.75rem; color:var(--muted); font-weight:700;">🔑 CHAVE PIX DA ESCOLA</div>
+            <div class="pix-code" id="finGeralPix">00.000.000/0001-99</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="copyText(document.getElementById('finGeralPix').textContent, 'Chave PIX da escola copiada!')">📋 Copiar PIX</button>
+            <a id="finWhatsappLink" class="btn btn-success btn-sm" href="https://wa.me/5512992448264?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20financeiro%20da%20escola." target="_blank" rel="noopener">💬 Falar com Financeiro</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-title">🔎 Consultar Situação por Código / RA do Aluno</div>
+        <div class="card-desc" style="margin-bottom:10px;">Digite o RA/Código do aluno (ex: <code>202601</code> nos dados de exemplo) para consultar mensalidades.</div>
+        <div class="ciente-row">
+          <input type="text" id="raSearchInput" placeholder="Digite o RA do aluno (ex: 202601)" />
+          <button class="btn btn-primary" onclick="searchFinanceiroByRA()">🔍 Consultar</button>
+        </div>
+        <div id="raSearchResults" style="margin-top: 12px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DO PAINEL ADMINISTRATIVO (ESCOLA / PROFESSORA) -->
+  <div id="adminModal" class="modal-backdrop" onclick="if(event.target===this) closeAdminModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🛠️ Painel Administrativo da Escola</h2>
+        <button class="btn btn-outline btn-sm" onclick="closeAdminModal()">✖ Fechar</button>
+      </div>
+
+      <div id="adminAuthBox">
+        <div class="card" style="margin-bottom: 14px;">
+          <div class="card-title">🔐 Acesso Restrito (Coordenação / Professores)</div>
+          <div class="card-desc">Senha padrão de demonstração: <code>301412</code></div>
+          <div class="ciente-row" style="margin-top:10px;">
+            <input type="password" id="adminPassInput" placeholder="Digite a senha da escola" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+            <button class="btn btn-primary" onclick="unlockAdmin()">Entrar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminPanelContent" style="display:none;">
+        <!-- FORMULÁRIO DE AGENDA / PROVAS / EVENTOS -->
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-title" id="adminFormTitle">➕ Novo Item na Agenda / Evento</div>
+          <form id="agendaForm" onsubmit="saveAgendaItem(event)">
+            <input type="hidden" id="editAgendaId" />
+            <div class="form-grid">
+              <div class="field">
+                <label>Turma</label>
+                <select id="fTurma">
+                  <option value="Todas">🏫 Todas</option>
+                  <option value="Berçario 1">👶 Berçario 1</option>
+                  <option value="Berçario 2">🍼 Berçario 2</option>
+                  <option value="Maternal 2">🧸 Maternal 2</option>
+                  <option value="Pré 1">🎨 Pré 1</option>
+                  <option value="Pré 2">✏️ Pré 2</option>
+                  <option value="1º Série">1️⃣ 1º Série</option>
+                  <option value="2º Série">2️⃣ 2º Série</option>
+                  <option value="3º Série">3️⃣ 3º Série</option>
+                  <option value="4º Série">4️⃣ 4º Série</option>
+                  <option value="5º Série">5️⃣ 5º Série</option>
+                  <option value="6º Série">6️⃣ 6º Série</option>
+                  <option value="7º Série">7️⃣ 7º Série</option>
+                  <option value="8º Série">8️⃣ 8º Série</option>
+                  <option value="9º Série">9️⃣ 9º Série</option>
+                  <option value="1º Ano E. Médio">📘 1º Ano E. Médio</option>
+                  <option value="2º Ano E. Médio">📗 2º Ano E. Médio</option>
+                  <option value="3º Ano E. Médio">🎓 3º Ano E. Médio</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Categoria</label>
+                <select id="fCategoria">
+                  <option value="Prova">💯 Prova</option>
+                  <option value="Tarefa">✏️ Tarefa</option>
+                  <option value="Trabalho">🎨 Trabalho</option>
+                  <option value="Evento">🎉 Evento</option>
+                  <option value="Excursão">🚌 Excursão</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Data do Compromisso</label>
+                <input type="date" id="fData" required />
+              </div>
+              <div class="field">
+                <label>Título</label>
+                <input type="text" id="fTitulo" placeholder="Ex: Prova de Ciências ou Passeio ao Parque" required />
+              </div>
+              <div class="field">
+                <label>Valor (R$) — 0 se gratuito</label>
+                <input type="number" step="0.01" min="0" id="fValor" value="0" />
+              </div>
+              <div class="field">
+                <label>Prazo de Pagamento (opcional)</label>
+                <input type="date" id="fPrazoPag" />
+              </div>
+              <div class="field">
+                <label>Chave PIX (se tiver taxa)</label>
+                <input type="text" id="fChavePix" placeholder="pix@escola.com.br" />
+              </div>
+              <div class="field">
+                <label>Status</label>
+                <select id="fStatus">
+                  <option value="Ativo">Ativo</option>
+                  <option value="Arquivado">Arquivado</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-top: 12px;">
+              <label>Descrição / Orientações / Lista de Material</label>
+              <textarea id="fDescricao" rows="3" placeholder="Detalhes para os pais..."></textarea>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+              <button type="submit" class="btn btn-success">💾 Salvar Item</button>
+              <button type="button" class="btn btn-outline" onclick="resetAgendaForm()">Limpar Campos</button>
+              <button type="button" class="btn btn-primary" onclick="copyWhatsappSummary()">📲 Copiar Resumo p/ WhatsApp</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- LISTA DE ITENS ATIVOS CADASTRADOS -->
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-title">📋 Itens Ativos na Agenda</div>
+          <div id="adminAgendaList" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
+        </div>
+
+        <!-- HISTÓRICO / ARQUIVADOS & PASSADOS COM LIXEIRA -->
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="section-title" style="margin-bottom: 4px;">
+            <div class="card-title">🗂️ Histórico / Arquivados & Datas Passadas</div>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearHistoryAgenda()">🗑️ Limpar Histórico / Passados</button>
+          </div>
+          <div id="adminHistoryList" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
+        </div>
+
+        <!-- CONFIRMAÇÕES DE "CIENTE" RECEBIDAS -->
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-title">✅ Confirmações de "Ciente" dos Responsáveis</div>
+          <div id="adminCientesList" style="display:flex; flex-direction:column; gap:6px; margin-top:8px; font-size:0.86rem;"></div>
+        </div>
+
+        <!-- FORMULÁRIO DE ROTINA (GRADE HORÁRIA, CARDÁPIO, AVISOS FIXOS) -->
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-title">🗓️ Cadastrar Rotina (Grade Horária, Cardápio ou Aviso Fixo)</div>
+          <form id="rotinaForm" onsubmit="saveRotinaItem(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label>Turma</label>
+                <select id="rTurma">
+                  <option value="Todas">🏫 Todas</option>
+                  <option value="Berçario 1">👶 Berçario 1</option>
+                  <option value="Berçario 2">🍼 Berçario 2</option>
+                  <option value="Maternal 2">🧸 Maternal 2</option>
+                  <option value="Pré 1">🎨 Pré 1</option>
+                  <option value="Pré 2">✏️ Pré 2</option>
+                  <option value="1º Série">1️⃣ 1º Série</option>
+                  <option value="2º Série">2️⃣ 2º Série</option>
+                  <option value="3º Série">3️⃣ 3º Série</option>
+                  <option value="4º Série">4️⃣ 4º Série</option>
+                  <option value="5º Série">5️⃣ 5º Série</option>
+                  <option value="6º Série">6️⃣ 6º Série</option>
+                  <option value="7º Série">7️⃣ 7º Série</option>
+                  <option value="8º Série">8️⃣ 8º Série</option>
+                  <option value="9º Série">9️⃣ 9º Série</option>
+                  <option value="1º Ano E. Médio">📘 1º Ano E. Médio</option>
+                  <option value="2º Ano E. Médio">📗 2º Ano E. Médio</option>
+                  <option value="3º Ano E. Médio">🎓 3º Ano E. Médio</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Tipo</label>
+                <select id="rTipo">
+                  <option value="Horario">🗓️ Grade Horária (Horario)</option>
+                  <option value="Cardapio">🍎 Cardápio / Lanche (Cardapio)</option>
+                  <option value="AvisoFixo">📌 Aviso Fixo / Material (AvisoFixo)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Dia da Semana ou Título</label>
+                <input type="text" id="rDiaTitulo" placeholder="Ex: Segunda-feira ou Cardápio da Semana" required />
+              </div>
+            </div>
+            <div class="field" style="margin-top: 12px;">
+              <label>Conteúdo (Matérias, Horários, Lanche ou Regras)</label>
+              <textarea id="rConteudo" rows="3" placeholder="Ex: 07h30 Português • 08h20 Matemática • 09h10 Educação Física" required></textarea>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+              <button type="submit" class="btn btn-success">💾 Salvar na Rotina</button>
+              <button type="button" class="btn btn-outline" onclick="document.getElementById('rotinaForm').reset()">Limpar Campos</button>
+            </div>
+          </form>
+
+          <div style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;">
+            <div style="font-size:0.86rem; font-weight:800; margin-bottom:8px;">📋 Itens Cadastrados na Rotina</div>
+            <div id="adminRotinaList" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+
+        <!-- FORMULÁRIO FINANCEIRO / MENSALIDADES -->
+        <div class="card">
+          <div class="card-title">💳 Cadastrar Mensalidade / Informação Financeira</div>
+          <form id="financeiroForm" onsubmit="saveFinanceiroItem(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label>RA / Código do Aluno (ou GERAL)</label>
+                <input type="text" id="finRaAluno" placeholder="Ex: 202601 ou GERAL" required />
+              </div>
+              <div class="field">
+                <label>Nome do Aluno (ou Secretaria)</label>
+                <input type="text" id="finNomeAluno" placeholder="Ex: João Silva" required />
+              </div>
+              <div class="field">
+                <label>Referência / Descrição</label>
+                <input type="text" id="finReferencia" placeholder="Ex: Mensalidade Dezembro/2026" required />
+              </div>
+              <div class="field">
+                <label>Vencimento</label>
+                <input type="date" id="finVencimento" required />
+              </div>
+              <div class="field">
+                <label>Valor (R$)</label>
+                <input type="number" step="0.01" min="0" id="finValor" placeholder="650.00" required />
+              </div>
+              <div class="field">
+                <label>Status</label>
+                <select id="finStatus">
+                  <option value="Em Aberto">🔴 Em Aberto</option>
+                  <option value="Pago">🟢 Pago</option>
+                  <option value="Informativo">ℹ️ Informativo (para GERAL)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Chave PIX</label>
+                <input type="text" id="finChavePix" placeholder="00.000.000/0001-99" />
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+              <button type="submit" class="btn btn-success">💾 Salvar no Financeiro</button>
+              <button type="button" class="btn btn-outline" onclick="document.getElementById('financeiroForm').reset()">Limpar Campos</button>
+            </div>
+          </form>
+
+          <div style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;">
+            <div style="font-size:0.86rem; font-weight:800; margin-bottom:8px;">📋 Lançamentos Financeiros Cadastrados</div>
+            <div id="adminFinanceiroList" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO DA API (GOOGLE APPS SCRIPT)
+    // Cole abaixo a URL do seu App da Web implantado no Google Apps Script.
+    // Enquanto estiver vazio, o app usa dados locais de demonstração.
+    // =========================================================================
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwLFAP86E1YYJ4kCA48wjkzv5Qd_X0qhbNmL4awRU2QYm-FyuUjZwLwsP-qiSVGhEpF/exec';
+    const ADMIN_PASS = '301412';
+    const ESCOLA_WHATSAPP_NUMBER = '5512992448264'; // Coloque o número da secretaria/financeiro com DDI+DDD
+
+    const todayStr = () => {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    };
+
+    const addDaysStr = (days) => {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    };
+
+    let state = {
+      turma: 'Todas',
+      activeTab: 'inicio',
+      agendaCategory: 'Todos',
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth(),
+      selectedDate: todayStr(),
+      hiddenCardIds: [],
+      agenda: [
+        {
+          id: '1001',
+          turma: '2º Série',
+          categoria: 'Prova',
+          titulo: 'Prova de Matemática — Adição e Subtração',
+          data: addDaysStr(1),
+          descricao: 'Revisar contas com reserva e resolução de problemas do capítulo 4.',
+          valor: 0,
+          prazo_pagamento: '',
+          chave_pix: '',
+          status: 'Ativo'
+        },
+        {
+          id: '1002',
+          turma: 'Todas',
+          categoria: 'Tarefa',
+          titulo: 'Leitura e desenho da história da semana',
+          data: todayStr(),
+          descricao: 'Trazer o desenho feito no caderno de artes e o livro na mochila.',
+          valor: 0,
+          prazo_pagamento: '',
+          chave_pix: '',
+          status: 'Ativo'
+        },
+        {
+          id: '1003',
+          turma: '2º Série',
+          categoria: 'Trabalho',
+          titulo: 'Maquete do Sistema Solar',
+          data: addDaysStr(5),
+          descricao: 'Pode usar materiais recicláveis. Apresentação curta em sala.',
+          valor: 0,
+          prazo_pagamento: '',
+          chave_pix: '',
+          status: 'Ativo'
+        },
+        {
+          id: '1004',
+          turma: 'Todas',
+          categoria: 'Excursão',
+          titulo: 'Passeio ao Museu de Ciências e Planetário',
+          data: addDaysStr(10),
+          descricao: 'Saída às 07h30 e retorno às 12h30. Levar lanche natural, garrafa d’água e boné.',
+          valor: 48.00,
+          prazo_pagamento: addDaysStr(5),
+          chave_pix: 'financeiro.escola@exemplo.com.br',
+          status: 'Ativo'
+        },
+        {
+          id: '1005',
+          turma: '5º Série',
+          categoria: 'Evento',
+          titulo: 'Festa de Encerramento & Mostra Cultural',
+          data: addDaysStr(12),
+          descricao: 'Apresentação dos alunos às 19h no pátio da escola.',
+          valor: 15.00,
+          prazo_pagamento: addDaysStr(8),
+          chave_pix: 'financeiro.escola@exemplo.com.br',
+          status: 'Ativo'
+        }
+      ],
+      cientes: [
+        { data_hora: '24/11/2026 08:15', id_agenda: '1004', aluno: 'Lucas Silva', turma: '2º Série', responsavel: 'Gustavo' }
+      ],
+      rotina: [
+        { turma: '2º Série', tipo: 'Horario', dia_titulo: 'Segunda-feira', conteudo: 'Português • Matemática • Educação Física (vir de tênis)' },
+        { turma: '2º Série', tipo: 'Horario', dia_titulo: 'Terça-feira', conteudo: 'Matemática • Ciências • Inglês' },
+        { turma: '2º Série', tipo: 'Horario', dia_titulo: 'Quarta-feira', conteudo: 'Português • História • Artes' },
+        { turma: '2º Série', tipo: 'Horario', dia_titulo: 'Quinta-feira', conteudo: 'Matemática • Geografia • Educação Física' },
+        { turma: '2º Série', tipo: 'Horario', dia_titulo: 'Sexta-feira', conteudo: 'Português • Produção de Texto • Informática' },
+        { turma: 'Todas', tipo: 'Cardapio', dia_titulo: 'Cardápio da Semana', conteudo: 'Seg: Arroz, feijão, frango e salada | Ter: Macarrão e fruta | Qua: Sopa e pão | Qui: Estrogonofe | Sex: Lanche natural e suco' },
+        { turma: '2º Série', tipo: 'AvisoFixo', dia_titulo: 'Uniforme e Agenda', conteudo: 'Uniforme completo obrigatório todos os dias. Agenda escolar deve ir e voltar na mochila diariamente.' }
+      ],
+      financeiro: [
+        { ra_aluno: 'GERAL', nome_aluno: 'Secretaria', referencia: 'Vencimento dia 10', vencimento: '2026-12-10', valor: 650, status: 'Informativo', chave_pix: '00.000.000/0001-99' },
+        { ra_aluno: '202601', nome_aluno: 'Aluno Exemplo', referencia: 'Mensalidade Outubro/2026', vencimento: '2026-10-10', valor: 650, status: 'Pago', chave_pix: '00.000.000/0001-99' },
+        { ra_aluno: '202601', nome_aluno: 'Aluno Exemplo', referencia: 'Mensalidade Novembro/2026', vencimento: '2026-11-10', valor: 650, status: 'Pago', chave_pix: '00.000.000/0001-99' },
+        { ra_aluno: '202601', nome_aluno: 'Aluno Exemplo', referencia: 'Mensalidade Dezembro/2026', vencimento: '2026-12-10', valor: 650, status: 'Em Aberto', chave_pix: '00.000.000/0001-99' }
+      ]
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function copyText(text, successMsg = 'Copiado para a área de transferência!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      showToast(successMsg);
+    }
+
+    function formatBRDate(isoDate) {
+      if (!isoDate) return '';
+      const parts = String(isoDate).split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function diffDaysFromToday(isoDate) {
+      if (!isoDate) return 999;
+      const [y, m, d] = String(isoDate).split('-').map(Number);
+      const target = new Date(y, m - 1, d);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((target - today) / 86400000);
+    }
+
+    function isHistoryItem(item) {
+      const st = String(item.status || 'Ativo');
+      if (st === 'Arquivado') return true;
+      return diffDaysFromToday(item.data) < 0;
+    }
+
+    function getUrgencyBadge(isoDate) {
+      const diff = diffDaysFromToday(isoDate);
+      if (diff < 0) return `<span class="badge urg-ok">📅 Passou</span>`;
+      if (diff === 0) return `<span class="badge urg-hoje">🔥 HOJE</span>`;
+      if (diff === 1) return `<span class="badge urg-amanha">⚡ AMANHÃ</span>`;
+      if (diff <= 7) return `<span class="badge urg-breve">⏳ EM ${diff} DIAS</span>`;
+      return `<span class="badge urg-ok">📆 Em ${diff} dias</span>`;
+    }
+
+    function getCategoryBadge(cat) {
+      const map = {
+        'Prova': '💯 Prova',
+        'Tarefa': '✏️ Tarefa',
+        'Trabalho': '🎨 Trabalho',
+        'Evento': '🎉 Evento',
+        'Excursão': '🚌 Excursão'
+      };
+      const cls = {
+        'Prova': 'badge-prova',
+        'Tarefa': 'badge-tarefa',
+        'Trabalho': 'badge-trabalho',
+        'Evento': 'badge-evento',
+        'Excursão': 'badge-excursao'
+      };
+      return `<span class="badge ${cls[cat] || 'badge-tarefa'}">${map[cat] || '📌 ' + cat}</span>`;
+    }
+
+    function matchesTurma(itemTurma) {
+      if (state.turma === 'Todas') return true;
+      return !itemTurma || itemTurma === 'Todas' || itemTurma === state.turma;
+    }
+
+    function isHiddenForUser(id) {
+      return state.hiddenCardIds.includes(String(id));
+    }
+
+    function hideCardForUser(id) {
+      if (!state.hiddenCardIds.includes(String(id))) {
+        state.hiddenCardIds.push(String(id));
+      }
+      updateRestoreHiddenButton();
+      renderAll();
+      showToast('👁️ Aviso ocultado apenas na sua tela.');
+    }
+
+    function restoreHiddenCards() {
+      state.hiddenCardIds = [];
+      updateRestoreHiddenButton();
+      renderAll();
+      showToast('👁️ Todos os avisos voltaram a aparecer na sua tela.');
+    }
+
+    function updateRestoreHiddenButton() {
+      const btn = document.getElementById('restoreHiddenBtn');
+      if (btn) {
+        btn.style.display = state.hiddenCardIds.length > 0 ? 'inline-flex' : 'none';
+      }
+    }
+
+    async function syncFromSheet(showFeedback = false) {
+      if (!API_URL) {
+        if (showFeedback) showToast('ℹ️ Modo demonstração ativo (configure API_URL para conectar na planilha).');
+        renderAll();
+        return;
+      }
+      try {
+        document.getElementById('syncStatus').textContent = '🔄 Sincronizando com Google Planilhas...';
+        const res = await fetch(API_URL);
+        const json = await res.json();
+        if (json.ok && json.data) {
+          if (Array.isArray(json.data.agenda)) state.agenda = json.data.agenda;
+          if (Array.isArray(json.data.cientes)) state.cientes = json.data.cientes;
+          if (Array.isArray(json.data.rotina)) state.rotina = json.data.rotina;
+          if (Array.isArray(json.data.financeiro)) state.financeiro = json.data.financeiro;
+          document.getElementById('syncStatus').textContent = '✅ Conectado à Google Planilha • Atualizado agora';
+          if (showFeedback) showToast('✅ Dados atualizados da planilha!');
+          renderAll();
+          renderAdminLists();
+        } else {
+          throw new Error(json.error || 'Falha ao ler dados');
+        }
+      } catch (err) {
+        document.getElementById('syncStatus').textContent = '⚠️ Sem conexão com API — exibindo dados locais';
+        if (showFeedback) showToast('⚠️ Erro ao sincronizar: ' + err.message);
+        renderAll();
+      }
+    }
+
+    async function postToApi(payload) {
+      if (!API_URL) return { ok: true, local: true };
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.style.display = panel.id === `tab-${tabName}` ? 'block' : 'none';
+      });
+      renderAll();
+    }
+
+    function setAgendaCategory(cat) {
+      state.agendaCategory = cat;
+      document.querySelectorAll('#agendaCategoryPills .pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.cat === cat);
+      });
+      renderAgendaTab();
+    }
+
+    function renderAgendaCard(item, showPix = false) {
+      const cientesDoItem = state.cientes.filter(c => String(c.id_agenda) === String(item.id));
+      const valorNum = Number(item.valor || 0);
+      const pixHtml = (showPix || valorNum > 0 || item.chave_pix) ? `
+        <div class="pix-box">
+          <div>
+            <div style="font-size:0.76rem; font-weight:800; color:#1e293b;">
+              💰 Valor: ${valorNum > 0 ? 'R$ ' + valorNum.toFixed(2).replace('.', ',') : 'Gratuito'}
+              ${item.prazo_pagamento ? ' • ⏰ Prazo: ' + formatBRDate(item.prazo_pagamento) : ''}
+            </div>
+            ${item.chave_pix ? `<div class="pix-code">PIX: ${item.chave_pix}</div>` : ''}
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            ${item.chave_pix ? `<button class="btn btn-primary btn-sm" onclick="copyText('${String(item.chave_pix).replace(/'/g, "\\'")}', 'Chave PIX copiada!')">📋 PIX</button>` : ''}
+            ${valorNum > 0 ? `<a class="btn btn-success btn-sm" target="_blank" rel="noopener" href="https://wa.me/${ESCOLA_WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá, segue o comprovante do item ' + item.titulo + '.')}">📤 Comprovante</a>` : ''}
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                ${getCategoryBadge(item.categoria)}
+                ${getUrgencyBadge(item.data)}
+                <span class="badge badge-turma">🏫 ${item.turma || 'Todas'}</span>
+              </div>
+              <div class="card-title">${item.titulo}</div>
+            </div>
+            <button class="btn btn-outline btn-sm" title="Ocultar este aviso da sua tela" onclick="hideCardForUser('${item.id}')">👁️ Ocultar</button>
+          </div>
+          <div class="card-meta">
+            <span>📅 Data: ${formatBRDate(item.data)}</span>
+            <span>• ✍️ ${cientesDoItem.length} confirmação(ões)</span>
+          </div>
+          ${item.descricao ? `<div class="card-desc">${item.descricao}</div>` : ''}
+          ${pixHtml}
+          <div class="ciente-box">
+            <div style="font-size:0.78rem; font-weight:700; color:#475569;">✅ Confirmar ciência / autorização:</div>
+            <div class="ciente-row">
+              <input type="text" id="aluno_ciente_${item.id}" placeholder="Nome do aluno" />
+              <input type="text" id="resp_ciente_${item.id}" placeholder="Seu nome (responsável)" />
+              <button class="btn btn-success btn-sm" onclick="submitCiente('${item.id}', '${item.turma || 'Todas'}')">Confirmar</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    async function submitCiente(idAgenda, turma) {
+      const alunoEl = document.getElementById(`aluno_ciente_${idAgenda}`);
+      const respEl = document.getElementById(`resp_ciente_${idAgenda}`);
+      const aluno = (alunoEl ? alunoEl.value : '').trim();
+      const responsavel = (respEl ? respEl.value : '').trim();
+
+      if (!aluno || !responsavel) {
+        showToast('⚠️ Preencha o nome do aluno e do responsável.');
+        return;
+      }
+
+      const now = new Date();
+      const dataHora = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const novo = { data_hora: dataHora, id_agenda: String(idAgenda), aluno, turma, responsavel };
+      state.cientes.unshift(novo);
+      if (alunoEl) alunoEl.value = '';
+      if (respEl) respEl.value = '';
+
+      showToast('✅ Ciência registrada com sucesso!');
+      renderAll();
+      await postToApi({ action: 'addCiente', ciente: novo });
+    }
+
+    function renderInicioTab() {
+      const activeItems = state.agenda
+        .filter(i => (i.status || 'Ativo') === 'Ativo' && matchesTurma(i.turma) && !isHiddenForUser(i.id))
+        .sort((a, b) => String(a.data).localeCompare(String(b.data)));
+
+      const urgentBanner = document.getElementById('urgentBanner');
+      const prox = activeItems.find(i => diffDaysFromToday(i.data) >= 0);
+      if (prox) {
+        const diff = diffDaysFromToday(prox.data);
+        const quando = diff === 0 ? 'HOJE' : diff === 1 ? 'AMANHÃ' : `em ${diff} dias (${formatBRDate(prox.data)})`;
+        document.getElementById('urgentBannerTitle').textContent = `🔔 Próximo compromisso (${quando}): ${prox.titulo}`;
+        document.getElementById('urgentBannerDesc').textContent = prox.descricao || `Categoria: ${prox.categoria} • Turma: ${prox.turma}`;
+        urgentBanner.style.display = 'flex';
+      } else {
+        urgentBanner.style.display = 'none';
+      }
+
+      const proximos7 = activeItems.filter(i => {
+        const d = diffDaysFromToday(i.data);
+        return d >= 0 && d <= 7;
+      });
+
+      const container = document.getElementById('inicioCards');
+      if (proximos7.length === 0) {
+        container.innerHTML = `<div class="empty-state">📭 Nenhum compromisso urgente nos próximos 7 dias para esta turma.</div>`;
+      } else {
+        container.innerHTML = proximos7.map(item => renderAgendaCard(item, Number(item.valor || 0) > 0)).join('');
+      }
+
+      renderCalendar();
+    }
+
+    function changeMonth(delta) {
+      state.calMonth += delta;
+      if (state.calMonth > 11) {
+        state.calMonth = 0;
+        state.calYear += 1;
+      } else if (state.calMonth < 0) {
+        state.calMonth = 11;
+        state.calYear -= 1;
+      }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const label = document.getElementById('calMonthLabel');
+      const grid = document.getElementById('calendarGrid');
+      const d = new Date(state.calYear, state.calMonth, 1);
+      label.textContent = d.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+
+      const dows = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+      let html = dows.map(w => `<div class="cal-dow">${w}</div>`).join('');
+
+      const firstDayIndex = d.getDay();
+      const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
+
+      for (let i = 0; i < firstDayIndex; i++) {
+        html += `<div class="cal-day empty"></div>`;
+      }
+
+      const activeItems = state.agenda.filter(i => (i.status || 'Ativo') === 'Ativo' && matchesTurma(i.turma) && !isHiddenForUser(i.id));
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${state.calYear}-${String(state.calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dayItems = activeItems.filter(i => i.data === iso);
+        const isToday = iso === todayStr();
+        const isSelected = iso === state.selectedDate;
+
+        const dots = dayItems.slice(0, 4).map(it => {
+          const catLower = String(it.categoria || '').toLowerCase();
+          const cls = catLower.includes('prova') ? '' :
+                      catLower.includes('evento') ? 'evento' :
+                      catLower.includes('excurs') ? 'excursao' :
+                      catLower.includes('trabal') ? 'trabalho' : 'tarefa';
+          return `<span class="dot ${cls}"></span>`;
+        }).join('');
+
+        html += `
+          <div class="cal-day ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" onclick="selectCalendarDate('${iso}')">
+            <span>${day}</span>
+            <div class="cal-dots">${dots}</div>
+          </div>
+        `;
+      }
+
+      grid.innerHTML = html;
+      renderSelectedDayDetails();
+    }
+
+    function selectCalendarDate(iso) {
+      state.selectedDate = iso;
+      renderCalendar();
+    }
+
+    function renderSelectedDayDetails() {
+      const box = document.getElementById('selectedDayDetails');
+      const items = state.agenda.filter(i => (i.status || 'Ativo') === 'Ativo' && matchesTurma(i.turma) && !isHiddenForUser(i.id) && i.data === state.selectedDate);
+      if (items.length === 0) {
+        box.innerHTML = `<div style="font-size:0.86rem; color:var(--muted);">📅 Dia <strong>${formatBRDate(state.selectedDate)}</strong>: sem compromissos cadastrados.</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div style="font-size:0.88rem; font-weight:800; margin-bottom:8px;">📅 Compromissos em ${formatBRDate(state.selectedDate)}:</div>
+        <div class="grid-2">${items.map(i => renderAgendaCard(i, Number(i.valor || 0) > 0)).join('')}</div>
+      `;
+    }
+
+    function renderAgendaTab() {
+      const cats = ['Prova', 'Tarefa', 'Trabalho'];
+      const list = state.agenda
+        .filter(i => (i.status || 'Ativo') === 'Ativo' && matchesTurma(i.turma) && !isHiddenForUser(i.id))
+        .filter(i => state.agendaCategory === 'Todos' ? cats.includes(i.categoria) : i.categoria === state.agendaCategory)
+        .sort((a, b) => String(a.data).localeCompare(String(b.data)));
+
+      const container = document.getElementById('agendaCards');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">📝 Nenhuma prova, tarefa ou trabalho encontrado para este filtro.</div>`;
+      } else {
+        container.innerHTML = list.map(item => renderAgendaCard(item, false)).join('');
+      }
+    }
+
+    function renderEventosTab() {
+      const list = state.agenda
+        .filter(i => (i.status || 'Ativo') === 'Ativo' && matchesTurma(i.turma) && !isHiddenForUser(i.id))
+        .filter(i => ['Evento', 'Excursão'].includes(i.categoria) || Number(i.valor || 0) > 0)
+        .sort((a, b) => String(a.data).localeCompare(String(b.data)));
+
+      const container = document.getElementById('eventosCards');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">🚌 Nenhum evento ou excursão cadastrado no momento.</div>`;
+      } else {
+        container.innerHTML = list.map(item => renderAgendaCard(item, true)).join('');
+      }
+    }
+
+    function renderRotinaTab() {
+      const items = state.rotina.filter(r => matchesTurma(r.turma));
+      const horarios = items.filter(r => r.tipo === 'Horario');
+      const cardapio = items.filter(r => r.tipo === 'Cardapio');
+      const avisos = items.filter(r => r.tipo === 'AvisoFixo');
+
+      document.getElementById('rotinaHorarios').innerHTML = horarios.length
+        ? horarios.map(h => `
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📘 ${h.dia_titulo}</div>
+                <span class="badge badge-turma">${h.turma || 'Todas'}</span>
+              </div>
+              <div class="card-desc">${h.conteudo}</div>
+            </div>
+          `).join('')
+        : `<div class="empty-state">Nenhuma grade horária cadastrada.</div>`;
+
+      document.getElementById('rotinaCardapio').innerHTML = cardapio.length
+        ? cardapio.map(c => `
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🍽️ ${c.dia_titulo}</div>
+                <span class="badge badge-turma">${c.turma || 'Todas'}</span>
+              </div>
+              <div class="card-desc">${c.conteudo}</div>
+            </div>
+          `).join('')
+        : `<div class="empty-state">Nenhum cardápio cadastrado.</div>`;
+
+      document.getElementById('rotinaAvisos').innerHTML = avisos.length
+        ? avisos.map(a => `
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📌 ${a.dia_titulo}</div>
+                <span class="badge badge-turma">${a.turma || 'Todas'}</span>
+              </div>
+              <div class="card-desc">${a.conteudo}</div>
+            </div>
+          `).join('')
+        : `<div class="empty-state">Nenhum aviso fixo cadastrado.</div>`;
+    }
+
+    function renderFinanceiroTab() {
+      const geral = state.financeiro.find(f => String(f.ra_aluno).toUpperCase() === 'GERAL');
+      if (geral) {
+        document.getElementById('finGeralInfo').textContent = `${geral.referencia} • Valor de referência: R$ ${Number(geral.valor || 0).toFixed(2).replace('.', ',')}`;
+        if (geral.chave_pix) {
+          document.getElementById('finGeralPix').textContent = geral.chave_pix;
+        }
+      }
+      document.getElementById('finWhatsappLink').href = `https://wa.me/${ESCOLA_WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá, gostaria de falar com o setor financeiro da escola.')}`;
+    }
+
+    function searchFinanceiroByRA() {
+      const ra = (document.getElementById('raSearchInput').value || '').trim();
+      const box = document.getElementById('raSearchResults');
+      if (!ra) {
+        box.innerHTML = `<div style="color:var(--danger); font-size:0.84rem; font-weight:700;">⚠️ Digite um RA/Código de aluno para consultar.</div>`;
+        return;
+      }
+      const matches = state.financeiro.filter(f => String(f.ra_aluno).toLowerCase() === ra.toLowerCase());
+      if (matches.length === 0) {
+        box.innerHTML = `<div style="color:var(--muted); font-size:0.86rem;">Nenhum registro encontrado para o RA <strong>${ra}</strong>.</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div style="font-size:0.88rem; font-weight:800; margin-bottom:8px;">Aluno: ${matches[0].nome_aluno || ra}</div>
+        <div class="grid-2">
+          ${matches.map(m => {
+            const st = String(m.status || '');
+            const badgeCls = st.toLowerCase().includes('pago') ? 'badge-excursao' : 'badge-prova';
+            return `
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">${m.referencia}</div>
+                  <span class="badge ${badgeCls}">${st}</span>
+                </div>
+                <div class="card-desc">
+                  📅 Vencimento: <strong>${formatBRDate(m.vencimento)}</strong><br/>
+                  💰 Valor: <strong>R$ ${Number(m.valor || 0).toFixed(2).replace('.', ',')}</strong>
+                </div>
+                ${m.chave_pix ? `<button class="btn btn-primary btn-sm" onclick="copyText('${String(m.chave_pix).replace(/'/g, "\\'")}', 'Chave PIX copiada!')">📋 Copiar PIX</button>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /* ADMIN */
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.add('open');
+      renderAdminLists();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.remove('open');
+    }
+
+    function unlockAdmin() {
+      const pass = document.getElementById('adminPassInput').value;
+      if (pass === ADMIN_PASS) {
+        document.getElementById('adminAuthBox').style.display = 'none';
+        document.getElementById('adminPanelContent').style.display = 'block';
+        renderAdminLists();
+        showToast('🔓 Painel administrativo liberado!');
+      } else {
+        showToast('❌ Senha incorreta.');
+      }
+    }
+
+    function resetAgendaForm() {
+      document.getElementById('editAgendaId').value = '';
+      document.getElementById('adminFormTitle').textContent = '➕ Novo Item na Agenda / Evento';
+      document.getElementById('agendaForm').reset();
+      document.getElementById('fValor').value = '0';
+      document.getElementById('fStatus').value = 'Ativo';
+    }
+
+    function editAgendaItem(id) {
+      const item = state.agenda.find(i => String(i.id) === String(id));
+      if (!item) return;
+      document.getElementById('editAgendaId').value = item.id;
+      document.getElementById('adminFormTitle').textContent = '✏️ Editando Item #' + item.id;
+      document.getElementById('fTurma').value = item.turma || 'Todas';
+      document.getElementById('fCategoria').value = item.categoria || 'Prova';
+      document.getElementById('fData').value = item.data || '';
+      document.getElementById('fTitulo').value = item.titulo || '';
+      document.getElementById('fValor').value = item.valor || 0;
+      document.getElementById('fPrazoPag').value = item.prazo_pagamento || '';
+      document.getElementById('fChavePix').value = item.chave_pix || '';
+      document.getElementById('fStatus').value = item.status || 'Ativo';
+      document.getElementById('fDescricao').value = item.descricao || '';
+    }
+
+    async function saveAgendaItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editAgendaId').value;
+      const item = {
+        id: editId || String(Date.now()),
+        turma: document.getElementById('fTurma').value,
+        categoria: document.getElementById('fCategoria').value,
+        data: document.getElementById('fData').value,
+        titulo: document.getElementById('fTitulo').value.trim(),
+        valor: Number(document.getElementById('fValor').value || 0),
+        prazo_pagamento: document.getElementById('fPrazoPag').value,
+        chave_pix: document.getElementById('fChavePix').value.trim(),
+        status: document.getElementById('fStatus').value,
+        descricao: document.getElementById('fDescricao').value.trim()
+      };
+
+      if (editId) {
+        const idx = state.agenda.findIndex(i => String(i.id) === String(editId));
+        if (idx >= 0) state.agenda[idx] = item;
+        showToast('✅ Item atualizado!');
+        await postToApi({ action: 'updateAgenda', item });
+      } else {
+        state.agenda.unshift(item);
+        showToast('✅ Novo item publicado!');
+        await postToApi({ action: 'addAgenda', item });
+      }
+
+      resetAgendaForm();
+      renderAll();
+      renderAdminLists();
+    }
+
+    async function deleteAgendaItem(id, titulo = '') {
+      const confirmMsg = `Deseja realmente apagar${titulo ? ' "' + titulo + '"' : ' este item'} da agenda e da planilha?`;
+      if (!confirm(confirmMsg)) return;
+      state.agenda = state.agenda.filter(i => String(i.id) !== String(id));
+      showToast('🗑️ Item apagado com sucesso.');
+      renderAll();
+      renderAdminLists();
+      await postToApi({ action: 'deleteAgenda', id });
+    }
+
+    async function clearHistoryAgenda() {
+      const historyItems = state.agenda.filter(i => isHistoryItem(i));
+      if (historyItems.length === 0) {
+        showToast('ℹ️ Não há itens antigos ou arquivados no histórico.');
+        return;
+      }
+      const confirmMsg = `Deseja realmente apagar ${historyItems.length} item(ns) do histórico / datas passadas da planilha?`;
+      if (!confirm(confirmMsg)) return;
+
+      state.agenda = state.agenda.filter(i => !isHistoryItem(i));
+      showToast(`🗑️ ${historyItems.length} item(ns) removidos do histórico.`);
+      renderAll();
+      renderAdminLists();
+      await postToApi({ action: 'clearExpiredAgenda' });
+    }
+
+    async function deleteCienteItem(index, rowIndex, alunoNome) {
+      const confirmMsg = `Deseja realmente apagar a confirmação de "Ciente" de ${alunoNome || 'este aluno'} da planilha?`;
+      if (!confirm(confirmMsg)) return;
+
+      const removed = state.cientes[index];
+      state.cientes.splice(index, 1);
+      showToast('🗑️ Confirmação apagada.');
+      renderAll();
+      renderAdminLists();
+      await postToApi({
+        action: 'deleteCiente',
+        index: index,
+        rowIndex: rowIndex || (removed && removed._rowIndex) || 0
+      });
+    }
+
+    /* ROTINA ADMIN */
+    async function saveRotinaItem(e) {
+      e.preventDefault();
+      const novaRotina = {
+        turma: document.getElementById('rTurma').value,
+        tipo: document.getElementById('rTipo').value,
+        dia_titulo: document.getElementById('rDiaTitulo').value.trim(),
+        conteudo: document.getElementById('rConteudo').value.trim()
+      };
+
+      state.rotina.push(novaRotina);
+      document.getElementById('rotinaForm').reset();
+      showToast('✅ Item adicionado na Rotina!');
+      renderAll();
+      renderAdminLists();
+
+      const resp = await postToApi({ action: 'addRotina', rotina: novaRotina });
+      if (resp && resp.ok && API_URL) {
+        await syncFromSheet(false);
+      }
+    }
+
+    async function deleteRotinaItem(index, rowIndex, titulo) {
+      if (!confirm(`Deseja realmente apagar "${titulo || 'este item'}" da rotina?`)) return;
+      const removed = state.rotina[index];
+      state.rotina.splice(index, 1);
+      showToast('🗑️ Item de rotina apagado.');
+      renderAll();
+      renderAdminLists();
+
+      await postToApi({
+        action: 'deleteRotina',
+        rowIndex: rowIndex || (removed && removed._rowIndex) || (index + 2)
+      });
+      if (API_URL) await syncFromSheet(false);
+    }
+
+    /* FINANCEIRO ADMIN */
+    async function saveFinanceiroItem(e) {
+      e.preventDefault();
+      const novoFin = {
+        ra_aluno: document.getElementById('finRaAluno').value.trim(),
+        nome_aluno: document.getElementById('finNomeAluno').value.trim(),
+        referencia: document.getElementById('finReferencia').value.trim(),
+        vencimento: document.getElementById('finVencimento').value,
+        valor: Number(document.getElementById('finValor').value || 0),
+        status: document.getElementById('finStatus').value,
+        chave_pix: document.getElementById('finChavePix').value.trim()
+      };
+
+      state.financeiro.unshift(novoFin);
+      document.getElementById('financeiroForm').reset();
+      showToast('✅ Lançamento financeiro cadastrado!');
+      renderAll();
+      renderAdminLists();
+
+      const resp = await postToApi({ action: 'addFinanceiro', financeiro: novoFin });
+      if (resp && resp.ok && API_URL) {
+        await syncFromSheet(false);
+      }
+    }
+
+    async function toggleFinanceiroStatus(index, rowIndex) {
+      const item = state.financeiro[index];
+      if (!item) return;
+      const novoStatus = String(item.status).toLowerCase().includes('pago') ? 'Em Aberto' : 'Pago';
+      item.status = novoStatus;
+      showToast(`✅ Status alterado para ${novoStatus}!`);
+      renderAll();
+      renderAdminLists();
+
+      await postToApi({
+        action: 'updateFinanceiroStatus',
+        rowIndex: rowIndex || item._rowIndex || (index + 2),
+        status: novoStatus
+      });
+    }
+
+    async function deleteFinanceiroItem(index, rowIndex, ref) {
+      if (!confirm(`Deseja realmente apagar "${ref || 'este lançamento'}" do financeiro?`)) return;
+      const removed = state.financeiro[index];
+      state.financeiro.splice(index, 1);
+      showToast('🗑️ Lançamento financeiro apagado.');
+      renderAll();
+      renderAdminLists();
+
+      await postToApi({
+        action: 'deleteFinanceiro',
+        rowIndex: rowIndex || (removed && removed._rowIndex) || (index + 2)
+      });
+      if (API_URL) await syncFromSheet(false);
+    }
+
+    function copyWhatsappSummary() {
+      const ativos = state.agenda
+        .filter(i => (i.status || 'Ativo') === 'Ativo' && diffDaysFromToday(i.data) >= 0)
+        .sort((a, b) => String(a.data).localeCompare(String(b.data)))
+        .slice(0, 6);
+
+      const linhas = ativos.map(i => {
+        const valStr = Number(i.valor || 0) > 0 ? ` — R$ ${Number(i.valor).toFixed(2).replace('.', ',')}` : '';
+        return `• *${formatBRDate(i.data)}* (${i.turma} • ${i.categoria}): ${i.titulo}${valStr}`;
+      });
+
+      const texto = `🏫 *RESUMO DA AGENDA ESCOLAR*\n\n${linhas.join('\n')}\n\n📲 Confira todos os detalhes, calendário, PIX e confirmação de ciência no aplicativo da escola!`;
+      copyText(texto, '📲 Resumo formatado para WhatsApp copiado!');
+    }
+
+    function renderAdminLists() {
+      const activeList = state.agenda.filter(i => !isHistoryItem(i));
+      const historyList = state.agenda.filter(i => isHistoryItem(i));
+
+      const listEl = document.getElementById('adminAgendaList');
+      if (listEl) {
+        listEl.innerHTML = activeList.length
+          ? activeList.map(i => `
+              <div class="admin-list-item">
+                <div>
+                  <strong>${i.titulo}</strong> <span class="badge badge-turma">${i.turma}</span> <span class="badge badge-tarefa">${i.status || 'Ativo'}</span>
+                  <div style="font-size:0.78rem; color:var(--muted);">📅 ${formatBRDate(i.data)} • ${i.categoria} ${Number(i.valor || 0) > 0 ? '• R$ ' + Number(i.valor).toFixed(2) : ''}</div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="btn btn-outline btn-sm" onclick="editAgendaItem('${i.id}')">✏️ Editar</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteAgendaItem('${i.id}', '${String(i.titulo).replace(/'/g, "\\'")}')">🗑️ Apagar</button>
+                </div>
+              </div>
+            `).join('')
+          : `<div style="color:var(--muted); font-size:0.86rem;">Nenhum item ativo cadastrado.</div>`;
+      }
+
+      const histEl = document.getElementById('adminHistoryList');
+      if (histEl) {
+        histEl.innerHTML = historyList.length
+          ? historyList.map(i => `
+              <div class="admin-list-item">
+                <div>
+                  <strong>${i.titulo}</strong> <span class="badge badge-turma">${i.turma}</span> <span class="badge urg-ok">${i.status || 'Passado'}</span>
+                  <div style="font-size:0.78rem; color:var(--muted);">📅 ${formatBRDate(i.data)} • ${i.categoria}</div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="btn btn-outline btn-sm" onclick="editAgendaItem('${i.id}')">✏️ Editar</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteAgendaItem('${i.id}', '${String(i.titulo).replace(/'/g, "\\'")}')">🗑️ Apagar</button>
+                </div>
+              </div>
+            `).join('')
+          : `<div style="color:var(--muted); font-size:0.86rem;">Nenhum item no histórico ou com data passada.</div>`;
+      }
+
+      const cientesEl = document.getElementById('adminCientesList');
+      if (cientesEl) {
+        cientesEl.innerHTML = state.cientes.length
+          ? state.cientes.map((c, idx) => {
+              const ag = state.agenda.find(a => String(a.id) === String(c.id_agenda));
+              return `<div class="admin-list-item">
+                <div style="font-size:0.84rem;">
+                  ✅ <strong>${c.aluno}</strong> (${c.turma}) — Responsável: <strong>${c.responsavel}</strong> • Item: <em>${ag ? ag.titulo : 'ID #' + c.id_agenda}</em> (${c.data_hora})
+                </div>
+                <button class="btn btn-danger btn-sm" onclick="deleteCienteItem(${idx}, ${c._rowIndex || 0}, '${String(c.aluno).replace(/'/g, "\\'")}')">🗑️ Apagar</button>
+              </div>`;
+            }).join('')
+          : `<div style="color:var(--muted);">Nenhuma confirmação registrada ainda.</div>`;
+      }
+
+      const rotinaEl = document.getElementById('adminRotinaList');
+      if (rotinaEl) {
+        rotinaEl.innerHTML = state.rotina.length
+          ? state.rotina.map((r, idx) => `
+              <div class="admin-list-item">
+                <div>
+                  <strong>${r.dia_titulo}</strong> <span class="badge badge-turma">${r.turma}</span> <span class="badge badge-tarefa">${r.tipo}</span>
+                  <div style="font-size:0.78rem; color:var(--muted);">${r.conteudo}</div>
+                </div>
+                <button class="btn btn-danger btn-sm" onclick="deleteRotinaItem(${idx}, ${r._rowIndex || 0}, '${String(r.dia_titulo).replace(/'/g, "\\'")}')">🗑️ Apagar</button>
+              </div>
+            `).join('')
+          : `<div style="color:var(--muted); font-size:0.86rem;">Nenhum item de rotina cadastrado.</div>`;
+      }
+
+      const finEl = document.getElementById('adminFinanceiroList');
+      if (finEl) {
+        finEl.innerHTML = state.financeiro.length
+          ? state.financeiro.map((f, idx) => {
+              const isPago = String(f.status || '').toLowerCase().includes('pago');
+              const badgeCls = isPago ? 'badge-excursao' : (String(f.status).toLowerCase() === 'informativo' ? 'badge-tarefa' : 'badge-prova');
+              return `
+                <div class="admin-list-item">
+                  <div>
+                    <strong>${f.nome_aluno}</strong> (RA: ${f.ra_aluno}) — ${f.referencia} <span class="badge ${badgeCls}">${f.status}</span>
+                    <div style="font-size:0.78rem; color:var(--muted);">📅 Venc: ${formatBRDate(f.vencimento)} • 💰 R$ ${Number(f.valor || 0).toFixed(2).replace('.', ',')}</div>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="btn btn-outline btn-sm" onclick="toggleFinanceiroStatus(${idx}, ${f._rowIndex || 0})">🔄 Mudar Status</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteFinanceiroItem(${idx}, ${f._rowIndex || 0}, '${String(f.referencia).replace(/'/g, "\\'")}')">🗑️ Apagar</button>
+                  </div>
+                </div>
+              `;
+            }).join('')
+          : `<div style="color:var(--muted); font-size:0.86rem;">Nenhum lançamento financeiro cadastrado.</div>`;
+      }
+    }
+
+    function renderAll() {
+      renderInicioTab();
+      renderAgendaTab();
+      renderEventosTab();
+      renderRotinaTab();
+      renderFinanceiroTab();
+      updateRestoreHiddenButton();
+    }
+
+    document.getElementById('turmaFilter').addEventListener('change', (e) => {
+      state.turma = e.target.value;
+      renderAll();
+    });
+
+    // Inicialização
+    renderAll();
+    if (API_URL) {
+      syncFromSheet(false);
+    }
+  </script>
+</body>
+</html>
+
+ 
