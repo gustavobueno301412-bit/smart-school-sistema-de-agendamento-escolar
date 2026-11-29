@@ -10,8 +10,10 @@
       --surface: #ffffff;
       --surface-alt: #f8fafc;
       --text: #0f172a;
+      --desc-text: #334155;
       --muted: #64748b;
       --border: #e2e8f0;
+      --input-border: #cbd5e1;
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
       --primary-soft: #eff6ff;
@@ -29,6 +31,30 @@
       --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.14);
     }
 
+    body.dark-mode {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f8fafc;
+      --desc-text: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #334155;
+      --input-border: #475569;
+      --primary: #3b82f6;
+      --primary-dark: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.18);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.18);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -41,6 +67,7 @@
       color: var(--text);
       line-height: 1.48;
       padding-bottom: 90px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     /* Cabeçalho */
@@ -112,7 +139,7 @@
     }
 
     .turma-select option {
-      color: var(--text);
+      color: #0f172a;
       background: #fff;
     }
 
@@ -126,6 +153,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      text-decoration: none;
       transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
     }
 
@@ -135,7 +163,7 @@
 
     .btn-light {
       background: #fff;
-      color: var(--primary-dark);
+      color: #1d4ed8;
     }
 
     .btn-ghost-light {
@@ -150,7 +178,7 @@
     }
 
     .btn-primary:hover {
-      background: var(--primary-dark);
+      opacity: 0.92;
     }
 
     .btn-success {
@@ -201,15 +229,28 @@
       box-shadow: var(--shadow);
     }
 
+    body.dark-mode .alert-banner {
+      background: linear-gradient(90deg, rgba(120, 53, 15, 0.45) 0%, rgba(146, 64, 14, 0.35) 100%);
+      border-color: #b45309;
+    }
+
     .alert-banner-text strong {
       display: block;
       font-size: 0.94rem;
       color: #92400e;
     }
 
+    body.dark-mode .alert-banner-text strong {
+      color: #fde68a;
+    }
+
     .alert-banner-text span {
       font-size: 0.84rem;
       color: #78350f;
+    }
+
+    body.dark-mode .alert-banner-text span {
+      color: #fef3c7;
     }
 
     /* Navegação por Abas (Desktop + Mobile) */
@@ -248,7 +289,7 @@
     .tab-btn.active {
       background: var(--primary-soft);
       color: var(--primary-dark);
-      box-shadow: inset 0 0 0 1px #bfdbfe;
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.4);
     }
 
     /* Cards & Grids */
@@ -301,7 +342,7 @@
 
     .card-desc {
       font-size: 0.88rem;
-      color: #334155;
+      color: var(--desc-text);
       white-space: pre-line;
     }
 
@@ -329,13 +370,17 @@
     .badge-tarefa { background: var(--primary-soft); color: var(--primary-dark); }
     .badge-trabalho { background: var(--purple-soft); color: var(--purple); }
     .badge-evento { background: var(--warning-soft); color: #92400e; }
+    body.dark-mode .badge-evento { color: #fbbf24; }
     .badge-excursao { background: var(--success-soft); color: #166534; }
+    body.dark-mode .badge-excursao { color: #4ade80; }
     .badge-turma { background: #e2e8f0; color: #1e293b; }
+    body.dark-mode .badge-turma { background: #334155; color: #e2e8f0; }
 
     .urg-hoje { background: var(--danger); color: #fff; }
     .urg-amanha { background: var(--warning); color: #fff; }
     .urg-breve { background: var(--primary); color: #fff; }
     .urg-ok { background: #e2e8f0; color: #475569; }
+    body.dark-mode .urg-ok { background: #334155; color: #cbd5e1; }
 
     /* Filtros de Categoria */
     .filter-pills {
@@ -408,6 +453,7 @@
       font-weight: 700;
       cursor: pointer;
       background: var(--surface-alt);
+      color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -453,7 +499,7 @@
     /* Bloco Financeiro / PIX */
     .pix-box {
       background: var(--surface-alt);
-      border: 1px dashed #94a3b8;
+      border: 1px dashed var(--muted);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
       display: flex;
@@ -491,10 +537,10 @@
       width: 100%;
       padding: 9px 11px;
       border-radius: var(--radius-sm);
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--input-border);
       font-size: 0.88rem;
       font-family: inherit;
-      background: #fff;
+      background: var(--surface);
       color: var(--text);
     }
 
@@ -514,7 +560,7 @@
       display: block;
       font-size: 0.78rem;
       font-weight: 700;
-      color: #334155;
+      color: var(--desc-text);
       margin-bottom: 4px;
     }
 
@@ -522,7 +568,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.58);
+      background: rgba(15, 23, 42, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
@@ -544,6 +590,7 @@
       overflow-y: auto;
       padding: 20px;
       box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
     }
 
     .modal-header {
@@ -589,6 +636,7 @@
       transform: translateY(12px);
       transition: all 0.2s ease;
       pointer-events: none;
+      border: 1px solid #334155;
     }
 
     .toast.show {
@@ -601,7 +649,7 @@
       padding: 28px 16px;
       color: var(--muted);
       background: var(--surface);
-      border: 1px dashed #cbd5e1;
+      border: 1px dashed var(--input-border);
       border-radius: var(--radius);
     }
 
@@ -650,6 +698,8 @@
           <option value="2º Ano E. Médio">📗 2º Ano E. Médio</option>
           <option value="3º Ano E. Médio">🎓 3º Ano E. Médio</option>
         </select>
+        <button id="themeToggleBtn" class="btn btn-ghost-light btn-sm" onclick="toggleTheme()" title="Alternar tema claro/escuro">🌙 Escuro</button>
+        <button id="soundToggleBtn" class="btn btn-ghost-light btn-sm" onclick="toggleSound()" title="Ativar/desativar som dos botões">🔊 Som</button>
         <button id="restoreHiddenBtn" class="btn btn-ghost-light btn-sm" style="display:none;" onclick="restoreHiddenCards()">👁️ Mostrar Ocultos</button>
         <button class="btn btn-ghost-light btn-sm" onclick="syncFromSheet(true)">🔄 Atualizar</button>
         <button class="btn btn-light btn-sm" onclick="openAdminModal()">🔐 Área da Escola</button>
@@ -772,7 +822,7 @@
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm" onclick="copyText(document.getElementById('finGeralPix').textContent, 'Chave PIX da escola copiada!')">📋 Copiar PIX</button>
-            <a id="finWhatsappLink" class="btn btn-success btn-sm" href="https://wa.me/5512992448264?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20financeiro%20da%20escola." target="_blank" rel="noopener">💬 Falar com Financeiro</a>
+            <a id="finWhatsappLink" class="btn btn-success btn-sm" href="https://wa.me/5512999999999?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20o%20financeiro%20da%20escola." target="_blank" rel="noopener">💬 Falar com Financeiro</a>
           </div>
         </div>
       </div>
@@ -781,7 +831,7 @@
         <div class="card-title">🔎 Consultar Situação por Código / RA do Aluno</div>
         <div class="card-desc" style="margin-bottom:10px;">Digite o RA/Código do aluno (ex: <code>202601</code> nos dados de exemplo) para consultar mensalidades.</div>
         <div class="ciente-row">
-          <input type="text" id="raSearchInput" placeholder="Digite o RA do aluno (ex: 202601)" />
+          <input type="text" id="raSearchInput" placeholder="Digite o RA do aluno (ex: 202601)" onkeydown="if(event.key==='Enter') searchFinanceiroByRA()" />
           <button class="btn btn-primary" onclick="searchFinanceiroByRA()">🔍 Consultar</button>
         </div>
         <div id="raSearchResults" style="margin-top: 12px;"></div>
@@ -801,7 +851,7 @@
       <div id="adminAuthBox">
         <div class="card" style="margin-bottom: 14px;">
           <div class="card-title">🔐 Acesso Restrito (Coordenação / Professores)</div>
-          <div class="card-desc">Senha padrão de demonstração: <code>301412</code></div>
+          <div class="card-desc">Senha padrão de demonstração: <code>escola123</code></div>
           <div class="ciente-row" style="margin-top:10px;">
             <input type="password" id="adminPassInput" placeholder="Digite a senha da escola" onkeydown="if(event.key==='Enter') unlockAdmin()" />
             <button class="btn btn-primary" onclick="unlockAdmin()">Entrar</button>
@@ -1029,9 +1079,77 @@
     // Cole abaixo a URL do seu App da Web implantado no Google Apps Script.
     // Enquanto estiver vazio, o app usa dados locais de demonstração.
     // =========================================================================
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwLFAP86E1YYJ4kCA48wjkzv5Qd_X0qhbNmL4awRU2QYm-FyuUjZwLwsP-qiSVGhEpF/exec';
-    const ADMIN_PASS = '301412';
-    const ESCOLA_WHATSAPP_NUMBER = '5512992448264'; // Coloque o número da secretaria/financeiro com DDI+DDD
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyqHxqKUuQNt5sOBbtzJUoRZghOl7OCcDI-COpLmfw8l1R3DRvy2SoF_ACnMUxHtTqx/exec';
+    const ADMIN_PASS = 'escola123';
+    const ESCOLA_WHATSAPP_NUMBER = '5512999999999'; // Coloque o número da secretaria/financeiro com DDI+DDD
+
+    // =========================================================================
+    // TEMA CLARO / ESCURO & EFEITOS SONOROS NOS BOTÕES
+    // =========================================================================
+    let soundEnabled = localStorage.getItem('smart_school_sound') !== 'off';
+    let darkMode = localStorage.getItem('smart_school_theme') === 'dark';
+    let _audioCtx = null;
+
+    function applyTheme() {
+      document.body.classList.toggle('dark-mode', darkMode);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) {
+        btn.textContent = darkMode ? '☀️ Claro' : '🌙 Escuro';
+      }
+    }
+
+    function toggleTheme() {
+      darkMode = !darkMode;
+      localStorage.setItem('smart_school_theme', darkMode ? 'dark' : 'light');
+      applyTheme();
+      showToast(darkMode ? '🌙 Tema escuro ativado!' : '☀️ Tema claro ativado!');
+    }
+
+    function updateSoundButton() {
+      const btn = document.getElementById('soundToggleBtn');
+      if (btn) {
+        btn.textContent = soundEnabled ? '🔊 Som' : '🔇 Mudo';
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('smart_school_sound', soundEnabled ? 'on' : 'off');
+      updateSoundButton();
+      if (soundEnabled) playClickSound(660, 0.06);
+      showToast(soundEnabled ? '🔊 Som dos botões ativado!' : '🔇 Som dos botões desativado.');
+    }
+
+    function playClickSound(freq = 540, duration = 0.045) {
+      if (!soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!_audioCtx) _audioCtx = new AudioContextClass();
+        if (_audioCtx.state === 'suspended') _audioCtx.resume();
+
+        const osc = _audioCtx.createOscillator();
+        const gain = _audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, _audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.25, _audioCtx.currentTime + duration);
+
+        gain.gain.setValueAtTime(0.08, _audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, _audioCtx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(_audioCtx.destination);
+        osc.start();
+        osc.stop(_audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('button, .btn, .tab-btn, .pill, .cal-day:not(.empty)');
+      if (target) {
+        playClickSound(540, 0.045);
+      }
+    });
 
     const todayStr = () => {
       const d = new Date();
@@ -1149,10 +1267,15 @@
     }
 
     function copyText(text, successMsg = 'Copiado para a área de transferência!') {
+      const cleanText = String(text || '').trim();
+      if (!cleanText) {
+        showToast('⚠️ Nenhuma chave PIX cadastrada.');
+        return;
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        navigator.clipboard.writeText(cleanText).then(() => showToast(successMsg)).catch(() => fallbackCopy(cleanText, successMsg));
       } else {
-        fallbackCopy(text, successMsg);
+        fallbackCopy(cleanText, successMsg);
       }
     }
 
@@ -1164,6 +1287,13 @@
       document.execCommand('copy');
       document.body.removeChild(el);
       showToast(successMsg);
+    }
+
+    function normalizeRA(val) {
+      return String(val === null || val === undefined ? '' : val)
+        .trim()
+        .toLowerCase()
+        .replace(/[\s.\-\/]/g, '');
     }
 
     function formatBRDate(isoDate) {
@@ -1308,17 +1438,18 @@
     function renderAgendaCard(item, showPix = false) {
       const cientesDoItem = state.cientes.filter(c => String(c.id_agenda) === String(item.id));
       const valorNum = Number(item.valor || 0);
-      const pixHtml = (showPix || valorNum > 0 || item.chave_pix) ? `
+      const pixChave = String(item.chave_pix || '').trim();
+      const pixHtml = (showPix || valorNum > 0 || pixChave) ? `
         <div class="pix-box">
           <div>
-            <div style="font-size:0.76rem; font-weight:800; color:#1e293b;">
+            <div style="font-size:0.76rem; font-weight:800; color:var(--text);">
               💰 Valor: ${valorNum > 0 ? 'R$ ' + valorNum.toFixed(2).replace('.', ',') : 'Gratuito'}
               ${item.prazo_pagamento ? ' • ⏰ Prazo: ' + formatBRDate(item.prazo_pagamento) : ''}
             </div>
-            ${item.chave_pix ? `<div class="pix-code">PIX: ${item.chave_pix}</div>` : ''}
+            ${pixChave ? `<div class="pix-code">PIX: ${pixChave}</div>` : ''}
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            ${item.chave_pix ? `<button class="btn btn-primary btn-sm" onclick="copyText('${String(item.chave_pix).replace(/'/g, "\\'")}', 'Chave PIX copiada!')">📋 PIX</button>` : ''}
+            ${pixChave ? `<button class="btn btn-primary btn-sm" onclick="copyText('${pixChave.replace(/'/g, "\\'")}', 'Chave PIX copiada!')">📋 PIX</button>` : ''}
             ${valorNum > 0 ? `<a class="btn btn-success btn-sm" target="_blank" rel="noopener" href="https://wa.me/${ESCOLA_WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá, segue o comprovante do item ' + item.titulo + '.')}">📤 Comprovante</a>` : ''}
           </div>
         </div>
@@ -1344,7 +1475,7 @@
           ${item.descricao ? `<div class="card-desc">${item.descricao}</div>` : ''}
           ${pixHtml}
           <div class="ciente-box">
-            <div style="font-size:0.78rem; font-weight:700; color:#475569;">✅ Confirmar ciência / autorização:</div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--muted);">✅ Confirmar ciência / autorização:</div>
             <div class="ciente-row">
               <input type="text" id="aluno_ciente_${item.id}" placeholder="Nome do aluno" />
               <input type="text" id="resp_ciente_${item.id}" placeholder="Seu nome (responsável)" />
@@ -1558,35 +1689,49 @@
         : `<div class="empty-state">Nenhum aviso fixo cadastrado.</div>`;
     }
 
+    function getEscolaDefaultPix() {
+      const geralComPix = state.financeiro.find(f => normalizeRA(f.ra_aluno) === 'geral' && String(f.chave_pix || '').trim() !== '');
+      if (geralComPix) return String(geralComPix.chave_pix).trim();
+      const qualquerPix = state.financeiro.find(f => String(f.chave_pix || '').trim() !== '');
+      return qualquerPix ? String(qualquerPix.chave_pix).trim() : '00.000.000/0001-99';
+    }
+
     function renderFinanceiroTab() {
-      const geral = state.financeiro.find(f => String(f.ra_aluno).toUpperCase() === 'GERAL');
+      const geral = state.financeiro.find(f => normalizeRA(f.ra_aluno) === 'geral');
       if (geral) {
         document.getElementById('finGeralInfo').textContent = `${geral.referencia} • Valor de referência: R$ ${Number(geral.valor || 0).toFixed(2).replace('.', ',')}`;
-        if (geral.chave_pix) {
-          document.getElementById('finGeralPix').textContent = geral.chave_pix;
-        }
       }
+      document.getElementById('finGeralPix').textContent = getEscolaDefaultPix();
       document.getElementById('finWhatsappLink').href = `https://wa.me/${ESCOLA_WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá, gostaria de falar com o setor financeiro da escola.')}`;
+
+      const inputVal = (document.getElementById('raSearchInput').value || '').trim();
+      if (inputVal) {
+        searchFinanceiroByRA();
+      }
     }
 
     function searchFinanceiroByRA() {
-      const ra = (document.getElementById('raSearchInput').value || '').trim();
+      const raRaw = (document.getElementById('raSearchInput').value || '').trim();
+      const raNorm = normalizeRA(raRaw);
       const box = document.getElementById('raSearchResults');
-      if (!ra) {
+      if (!raNorm) {
         box.innerHTML = `<div style="color:var(--danger); font-size:0.84rem; font-weight:700;">⚠️ Digite um RA/Código de aluno para consultar.</div>`;
         return;
       }
-      const matches = state.financeiro.filter(f => String(f.ra_aluno).toLowerCase() === ra.toLowerCase());
+      const matches = state.financeiro.filter(f => normalizeRA(f.ra_aluno) === raNorm);
       if (matches.length === 0) {
-        box.innerHTML = `<div style="color:var(--muted); font-size:0.86rem;">Nenhum registro encontrado para o RA <strong>${ra}</strong>.</div>`;
+        box.innerHTML = `<div style="color:var(--muted); font-size:0.86rem;">Nenhum registro encontrado para o RA <strong>${raRaw}</strong>.</div>`;
         return;
       }
+      const defaultPix = getEscolaDefaultPix();
       box.innerHTML = `
-        <div style="font-size:0.88rem; font-weight:800; margin-bottom:8px;">Aluno: ${matches[0].nome_aluno || ra}</div>
+        <div style="font-size:0.88rem; font-weight:800; margin-bottom:8px;">Aluno: ${matches[0].nome_aluno || raRaw} (RA: ${matches[0].ra_aluno})</div>
         <div class="grid-2">
           ${matches.map(m => {
             const st = String(m.status || '');
-            const badgeCls = st.toLowerCase().includes('pago') ? 'badge-excursao' : 'badge-prova';
+            const isPago = st.toLowerCase().includes('pago');
+            const badgeCls = isPago ? 'badge-excursao' : 'badge-prova';
+            const pixUsar = String(m.chave_pix || '').trim() || defaultPix;
             return `
               <div class="card">
                 <div class="card-header">
@@ -1597,7 +1742,18 @@
                   📅 Vencimento: <strong>${formatBRDate(m.vencimento)}</strong><br/>
                   💰 Valor: <strong>R$ ${Number(m.valor || 0).toFixed(2).replace('.', ',')}</strong>
                 </div>
-                ${m.chave_pix ? `<button class="btn btn-primary btn-sm" onclick="copyText('${String(m.chave_pix).replace(/'/g, "\\'")}', 'Chave PIX copiada!')">📋 Copiar PIX</button>` : ''}
+                ${pixUsar ? `
+                  <div class="pix-box">
+                    <div>
+                      <div style="font-size:0.72rem; color:var(--muted); font-weight:700;">🔑 CHAVE PIX</div>
+                      <div class="pix-code">${pixUsar}</div>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                      <button class="btn btn-primary btn-sm" onclick="copyText('${pixUsar.replace(/'/g, "\\'")}', 'Chave PIX copiada!')">📋 Copiar PIX</button>
+                      ${!isPago ? `<a class="btn btn-success btn-sm" target="_blank" rel="noopener" href="https://wa.me/${ESCOLA_WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá, segue o comprovante referente a ' + m.referencia + ' do aluno ' + (m.nome_aluno || raRaw) + ' (RA: ' + m.ra_aluno + ').')}">📤 Comprovante</a>` : ''}
+                    </div>
+                  </div>
+                ` : ''}
               </div>
             `;
           }).join('')}
@@ -1765,14 +1921,16 @@
     /* FINANCEIRO ADMIN */
     async function saveFinanceiroItem(e) {
       e.preventDefault();
+      const raInput = document.getElementById('finRaAluno').value.trim();
+      const pixInput = document.getElementById('finChavePix').value.trim() || getEscolaDefaultPix();
       const novoFin = {
-        ra_aluno: document.getElementById('finRaAluno').value.trim(),
+        ra_aluno: raInput,
         nome_aluno: document.getElementById('finNomeAluno').value.trim(),
         referencia: document.getElementById('finReferencia').value.trim(),
         vencimento: document.getElementById('finVencimento').value,
         valor: Number(document.getElementById('finValor').value || 0),
         status: document.getElementById('finStatus').value,
-        chave_pix: document.getElementById('finChavePix').value.trim()
+        chave_pix: pixInput
       };
 
       state.financeiro.unshift(novoFin);
@@ -1913,7 +2071,7 @@
                 <div class="admin-list-item">
                   <div>
                     <strong>${f.nome_aluno}</strong> (RA: ${f.ra_aluno}) — ${f.referencia} <span class="badge ${badgeCls}">${f.status}</span>
-                    <div style="font-size:0.78rem; color:var(--muted);">📅 Venc: ${formatBRDate(f.vencimento)} • 💰 R$ ${Number(f.valor || 0).toFixed(2).replace('.', ',')}</div>
+                    <div style="font-size:0.78rem; color:var(--muted);">📅 Venc: ${formatBRDate(f.vencimento)} • 💰 R$ ${Number(f.valor || 0).toFixed(2).replace('.', ',')} ${f.chave_pix ? '• 🔑 PIX: ' + f.chave_pix : ''}</div>
                   </div>
                   <div style="display:flex; gap:6px; flex-wrap:wrap;">
                     <button class="btn btn-outline btn-sm" onclick="toggleFinanceiroStatus(${idx}, ${f._rowIndex || 0})">🔄 Mudar Status</button>
@@ -1936,11 +2094,14 @@
     }
 
     document.getElementById('turmaFilter').addEventListener('change', (e) => {
+      playClickSound(540, 0.045);
       state.turma = e.target.value;
       renderAll();
     });
 
     // Inicialização
+    applyTheme();
+    updateSoundButton();
     renderAll();
     if (API_URL) {
       syncFromSheet(false);
