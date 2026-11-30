@@ -1079,7 +1079,7 @@
     // Cole abaixo a URL do seu App da Web implantado no Google Apps Script.
     // Enquanto estiver vazio, o app usa dados locais de demonstração.
     // =========================================================================
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyqHxqKUuQNt5sOBbtzJUoRZghOl7OCcDI-COpLmfw8l1R3DRvy2SoF_ACnMUxHtTqx/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxAfufX3iMckTmt74dSZCjrZPn1l3zGgBcAHHNDIJgW6PBLJfq_Z8yiIoJfZ1PTLqU/exec';
     const ADMIN_PASS = 'escola123';
     const ESCOLA_WHATSAPP_NUMBER = '5512999999999'; // Coloque o número da secretaria/financeiro com DDI+DDD
 
@@ -1508,6 +1508,7 @@
       showToast('✅ Ciência registrada com sucesso!');
       renderAll();
       await postToApi({ action: 'addCiente', ciente: novo });
+      if (API_URL) await syncFromSheet(false);
     }
 
     function renderInicioTab() {
@@ -1837,6 +1838,7 @@
       resetAgendaForm();
       renderAll();
       renderAdminLists();
+      if (API_URL) await syncFromSheet(false);
     }
 
     async function deleteAgendaItem(id, titulo = '') {
@@ -1847,6 +1849,7 @@
       renderAll();
       renderAdminLists();
       await postToApi({ action: 'deleteAgenda', id });
+      if (API_URL) await syncFromSheet(false);
     }
 
     async function clearHistoryAgenda() {
@@ -1863,6 +1866,7 @@
       renderAll();
       renderAdminLists();
       await postToApi({ action: 'clearExpiredAgenda' });
+      if (API_URL) await syncFromSheet(false);
     }
 
     async function deleteCienteItem(index, rowIndex, alunoNome) {
@@ -1879,6 +1883,7 @@
         index: index,
         rowIndex: rowIndex || (removed && removed._rowIndex) || 0
       });
+      if (API_URL) await syncFromSheet(false);
     }
 
     /* ROTINA ADMIN */
@@ -1959,6 +1964,7 @@
         rowIndex: rowIndex || item._rowIndex || (index + 2),
         status: novoStatus
       });
+      if (API_URL) await syncFromSheet(false);
     }
 
     async function deleteFinanceiroItem(index, rowIndex, ref) {
